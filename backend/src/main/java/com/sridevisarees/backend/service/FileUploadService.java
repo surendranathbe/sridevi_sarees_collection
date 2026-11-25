@@ -1,8 +1,13 @@
 package com.sridevisarees.backend.service;
 
+import com.sridevisarees.backend.model.UploadedImage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -12,17 +17,28 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 @Service
 public class FileUploadService {
 
     private static final Logger log = LoggerFactory.getLogger(FileUploadService.class);
     public static final long MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+    private static final String UPLOADED_IMAGES_COLLECTION = "uploaded_images";
+    private static final Pattern SAFE_FILENAME_PATTERN = Pattern.compile("^[a-fA-F0-9-]+\\.(jpg|png|webp)$");
 
     private final Path uploadLocation;
+    private final MongoTemplate mongoTemplate;
 
-    public FileUploadService(@Value("${app.upload.dir:uploads}") String uploadDir) {
+    public FileUploadService(String uploadDir) {
+        this(uploadDir, null);
+    }
+
+    @Autowired
+    public FileUploadService(@Value("${app.upload.dir:uploads}") String uploadDir, MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
         Path primary = Paths.get(uploadDir).toAbsolutePath().normalize();
         Path resolved = primary;
         try {
@@ -81,23 +97,67 @@ public class FileUploadService {
         }
 
         String extension = detectAndValidateExtension(file);
+        String resolvedContentType = switch (extension) {
+            case "png" -> "image/png";
+            case "webp" -> "image/webp";
+            default -> "image/jpeg";
+        };
 
         // Generate unguessable random UUID filename
         String safeFilename = UUID.randomUUID().toString() + "." + extension;
-        Path targetPath = this.uploadLocation.resolve(safeFilename).normalize();
+        byte[] bytes = file.getBytes();
 
-        // Prevent path traversal
-        if (!targetPath.startsWith(this.uploadLocation)) {
-            throw new SecurityException("Upload rejected: Invalid storage path.");
+        // Persist in MongoDB so uploaded images survive Render container restarts/redeploys
+        if (mongoTemplate != null) {
+            UploadedImage doc = new UploadedImage(safeFilename, resolvedContentType, bytes, bytes.length);
+            mongoTemplate.save(doc, UPLOADED_IMAGES_COLLECTION);
+            log.info("Image persisted to MongoDB '{}': {} ({} bytes)", UPLOADED_IMAGES_COLLECTION, safeFilename, bytes.length);
         }
 
-        try (InputStream inputStream = file.getInputStream()) {
-            Files.copy(inputStream, targetPath, StandardCopyOption.REPLACE_EXISTING);
+        // Best-effort copy to local filesystem as well
+        try {
+            Path targetPath = this.uploadLocation.resolve(safeFilename).normalize();
+            if (targetPath.startsWith(this.uploadLocation)) {
+                Files.write(targetPath, bytes);
+            }
+        } catch (Exception diskEx) {
+            log.warn("Local disk write skipped for [{}]: {}", safeFilename, diskEx.getMessage());
         }
 
-        log.info("Image successfully stored: {} ({} bytes)", safeFilename, file.getSize());
+        return new UploadResult("/uploads/" + safeFilename, safeFilename, bytes.length);
+    }
 
-        return new UploadResult("/uploads/" + safeFilename, safeFilename, file.getSize());
+    public Optional<UploadedImage> loadImage(String filename) {
+        if (filename == null || !SAFE_FILENAME_PATTERN.matcher(filename.trim()).matches()) {
+            return Optional.empty();
+        }
+        String cleanName = filename.trim();
+
+        if (mongoTemplate != null) {
+            UploadedImage found = mongoTemplate.findOne(
+                    new Query(Criteria.where("filename").is(cleanName)),
+                    UploadedImage.class,
+                    UPLOADED_IMAGES_COLLECTION
+            );
+            if (found != null && found.getData() != null) {
+                return Optional.of(found);
+            }
+        }
+
+        // Fallback to local disk if present
+        try {
+            Path diskPath = this.uploadLocation.resolve(cleanName).normalize();
+            if (diskPath.startsWith(this.uploadLocation) && Files.exists(diskPath) && Files.isRegularFile(diskPath)) {
+                byte[] bytes = Files.readAllBytes(diskPath);
+                String ct = cleanName.endsWith(".png") ? "image/png"
+                        : cleanName.endsWith(".webp") ? "image/webp" : "image/jpeg";
+                return Optional.of(new UploadedImage(cleanName, ct, bytes, bytes.length));
+            }
+        } catch (Exception diskEx) {
+            log.warn("Failed reading image [{}] from disk fallback: {}", cleanName, diskEx.getMessage());
+        }
+
+        return Optional.empty();
     }
 
     /**
