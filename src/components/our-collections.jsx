@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { SAREE_CATEGORIES } from '../data/products';
-import { apiFetch, getApiBaseUrl } from '../utils/api';
+import { apiFetch, resolveUploadImageUrl } from '../utils/api';
 import { addToCart, getCartItems, CART_UPDATE_EVENT } from '../utils/cart';
 import './our-collections.css';
 
@@ -52,16 +52,7 @@ const buildWhatsAppProductUrl = (saree, categoryName, intent = 'enquiry') => {
   return `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 };
 
-const resolveProductImageUrl = (url) => {
-  if (!url || typeof url !== 'string') return '';
-  const trimmed = url.trim();
-  if (!trimmed) return '';
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
-    return trimmed;
-  }
-  const baseUrl = getApiBaseUrl();
-  return `${baseUrl}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
-};
+const resolveProductImageUrl = (url) => resolveUploadImageUrl(url);
 
 /**
  * OurCollections Component

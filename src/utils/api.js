@@ -8,6 +8,36 @@ export const getApiBaseUrl = () => {
   return (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 };
 
+/**
+ * Resolves stored upload URLs (/uploads/...) so images load reliably on both localhost and Vercel/Render.
+ * Also repairs legacy/wrong host prefixes (e.g. sridevi-backend.onrender.com or localhost on production).
+ */
+export const resolveUploadImageUrl = (url) => {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+  // Extract /uploads/<filename> if the URL points to an old/wrong Render host or localhost in production
+  const uploadsMatch = trimmed.match(/\/uploads\/([a-zA-Z0-9._-]+)$/);
+  if (uploadsMatch) {
+    const relativePath = `/uploads/${uploadsMatch[1]}`;
+    if (trimmed.startsWith('/uploads/') || trimmed.includes('sridevi-backend.onrender.com') || (!isLocalHost && trimmed.includes('localhost:8080'))) {
+      if (isLocalHost) {
+        const base = getApiBaseUrl();
+        return base ? `${base}${relativePath}` : relativePath;
+      }
+      // On Vercel production, relative /uploads/... routes directly through vercel.json proxy to Render
+      return relativePath;
+    }
+  }
+
+  return trimmed;
+};
+
 export const clearAdminSession = () => {
   if (typeof window !== 'undefined') {
     sessionStorage.removeItem('adminToken');
@@ -198,8 +228,7 @@ export const uploadImageFile = async (file) => {
     throw new Error(result.message || 'Failed to upload image to server.');
   }
 
-  const baseUrl = getApiBaseUrl();
-  return `${baseUrl}${result.data.url}`;
+  return resolveUploadImageUrl(result.data.url);
 };
 
 export default apiFetch;

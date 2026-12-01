@@ -8,7 +8,7 @@ import {
   SAREE_CATEGORIES,
   generateNextCategoryProductId
 } from '../data/products';
-import { apiFetch, uploadImageFile } from '../utils/api';
+import { apiFetch, uploadImageFile, resolveUploadImageUrl } from '../utils/api';
 
 const PRODUCT_SAREE_CATEGORIES = SAREE_CATEGORIES.filter((cat) => cat.id !== 'all');
 
@@ -379,7 +379,7 @@ const Products = ({
                     <td>
                       <div className="admin-table-img-cell" title={`${product.name} (Hover for alternate view)`}>
                         <img
-                          src={product.firstImageUrl}
+                          src={resolveUploadImageUrl(product.firstImageUrl)}
                           alt={product.name}
                           className="admin-table-img"
                           loading="lazy"
@@ -389,7 +389,7 @@ const Products = ({
                         />
                         {product.hoverImageUrl && (
                           <img
-                            src={product.hoverImageUrl}
+                            src={resolveUploadImageUrl(product.hoverImageUrl)}
                             alt={`${product.name} alternate view`}
                             className="admin-table-img admin-table-img-hover"
                             loading="lazy"
@@ -480,7 +480,7 @@ const Products = ({
               {/* Product Image Container with Subtle Hover Crossfade */}
               <div className="admin-product-img-container">
                 <img
-                  src={product.firstImageUrl}
+                  src={resolveUploadImageUrl(product.firstImageUrl)}
                   alt={product.name}
                   className="admin-product-img admin-product-img-primary"
                   loading="lazy"
@@ -491,7 +491,7 @@ const Products = ({
                 />
                 {product.hoverImageUrl && (
                   <img
-                    src={product.hoverImageUrl}
+                    src={resolveUploadImageUrl(product.hoverImageUrl)}
                     alt={`${product.name} alternate view`}
                     className="admin-product-img admin-product-img-hover"
                     loading="lazy"
@@ -734,7 +734,7 @@ const Products = ({
                   {formData.firstImageUrl && (
                     <div className="admin-image-preview-chip">
                       <img
-                        src={formData.firstImageUrl}
+                        src={resolveUploadImageUrl(formData.firstImageUrl)}
                         alt="First preview"
                         className="admin-image-preview-thumb"
                       />
@@ -797,7 +797,7 @@ const Products = ({
                   {formData.hoverImageUrl && (
                     <div className="admin-image-preview-chip">
                       <img
-                        src={formData.hoverImageUrl}
+                        src={resolveUploadImageUrl(formData.hoverImageUrl)}
                         alt="Hover preview"
                         className="admin-image-preview-thumb"
                       />

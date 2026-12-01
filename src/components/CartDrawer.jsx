@@ -9,6 +9,7 @@ import {
   CART_UPDATE_EVENT,
   CART_OPEN_EVENT
 } from '../utils/cart';
+import { resolveUploadImageUrl } from '../utils/api';
 
 const STORE_WHATSAPP_NUMBER = '919849837338';
 
@@ -157,7 +158,7 @@ const CartDrawer = ({ onNavigate = () => {} }) => {
                     <div className="sc-cart-item-thumb-wrap">
                       {item.firstImageUrl ? (
                         <img
-                          src={item.firstImageUrl}
+                          src={resolveUploadImageUrl(item.firstImageUrl)}
                           alt={item.name}
                           className="sc-cart-item-thumb"
                           loading="lazy"
