@@ -300,19 +300,30 @@
 
 .col-cat-search-box input {
   width: 100%;
-  padding: 0.48rem 0.65rem 0.48rem 1.85rem;
-  font-size: 0.8rem;
-  border: 1px solid var(--col-border);
-  border-radius: 6px;
+  padding: 0.52rem 0.72rem 0.52rem 1.95rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #2b0c1e;
+  border: 1px solid rgba(198, 146, 62, 0.35);
+  border-radius: 8px;
   box-sizing: border-box;
   outline: none;
-  transition: border-color 0.2s;
-  background-color: var(--col-ivory);
+  box-shadow: 0 2px 6px rgba(43, 12, 30, 0.04);
+  color-scheme: light;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: #fffcf8;
+}
+
+.col-cat-search-box input::placeholder {
+  color: #6b5b63;
+  font-weight: 400;
+  opacity: 1;
 }
 
 .col-cat-search-box input:focus {
   border-color: var(--col-gold);
   background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(198, 146, 62, 0.14);
 }
 
 .col-cat-search-icon {
@@ -709,16 +720,30 @@
 
 .col-cost-number-input {
   width: 100%;
-  padding: 0.42rem 0.4rem 0.42rem 1.35rem;
-  font-size: 0.82rem;
+  padding: 0.45rem 0.5rem 0.45rem 1.4rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  color: var(--col-maroon);
-  border: 1px solid var(--col-border);
-  border-radius: 6px;
-  background: #ffffff;
+  color: #2b0c1e;
+  border: 1px solid rgba(198, 146, 62, 0.35);
+  border-radius: 8px;
+  background: #fffcf8;
+  box-shadow: 0 2px 6px rgba(43, 12, 30, 0.04);
+  color-scheme: light;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
+}
+
+.col-cost-number-input::placeholder {
+  color: #6b5b63;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.col-cost-number-input:focus {
+  border-color: var(--col-gold);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(198, 146, 62, 0.14);
 }
 
 .col-cost-number-input:focus {
@@ -902,19 +927,24 @@
 }
 
 .col-sort-select {
-  padding: 0.48rem 0.8rem;
+  padding: 0.5rem 0.85rem;
   font-size: 0.84rem;
-  border: 1px solid var(--col-border);
-  border-radius: 6px;
-  background-color: #ffffff;
-  color: var(--col-text-main);
+  font-weight: 500;
+  border: 1px solid rgba(198, 146, 62, 0.35);
+  border-radius: 8px;
+  background-color: #fffcf8;
+  color: #2b0c1e;
+  box-shadow: 0 2px 6px rgba(43, 12, 30, 0.04);
+  color-scheme: light;
   outline: none;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .col-sort-select:focus {
   border-color: var(--col-gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(198, 146, 62, 0.14);
 }
 
 /* Active Filter Badges Bar */
@@ -1385,5 +1415,180 @@
 @media (min-width: 992px) {
   .col-sidebar-close-btn {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   MOBILE 2-COLUMN E-COMMERCE PRODUCT GRID & COMPACT FILTERS (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .col-hero-banner {
+    padding: 1.25rem 0.85rem 1.35rem;
+  }
+
+  .col-hero-title {
+    font-size: 1.45rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .col-hero-eyebrow {
+    font-size: 0.66rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .col-layout-shell {
+    padding: 0.85rem 0.75rem 2.5rem;
+  }
+
+  .col-mobile-filter-bar {
+    margin-bottom: 0.75rem;
+  }
+
+  .col-mobile-toggle-btn {
+    padding: 0.58rem 0.85rem;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+
+  .col-topbar {
+    padding: 0.75rem 0.85rem;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+    border-radius: 10px;
+  }
+
+  .col-topbar-category-title {
+    font-size: 1rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .col-topbar-count-badge {
+    font-size: 0.68rem;
+    padding: 0.16rem 0.5rem;
+  }
+
+  .col-topbar-filter-desc {
+    font-size: 0.74rem;
+  }
+
+  .col-sort-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .col-sort-select {
+    font-size: 0.76rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .col-active-pills-bar {
+    padding: 0.5rem 0.65rem;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .col-filter-pill {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* Strict 2-Column Product Grid with Equal Card Heights */
+  .col-sarees-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .col-saree-card {
+    border-radius: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .col-saree-img-wrap {
+    height: auto;
+    aspect-ratio: 3 / 3.25;
+  }
+
+  .col-saree-cat-pill {
+    top: 0.45rem;
+    left: 0.45rem;
+    font-size: 0.58rem;
+    padding: 0.16rem 0.45rem;
+    max-width: calc(100% - 3rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .col-saree-cart-icon-btn {
+    top: 0.42rem;
+    right: 0.42rem;
+    width: 30px;
+    height: 30px;
+  }
+
+  .col-saree-cart-icon-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .col-saree-body {
+    padding: 0.6rem 0.6rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .col-saree-code {
+    font-size: 0.58rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .col-saree-title {
+    font-size: 0.8rem;
+    line-height: 1.25;
+    margin: 0 0 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2rem;
+  }
+
+  .col-saree-desc {
+    font-size: 0.68rem;
+    margin: 0 0 0.4rem;
+    -webkit-line-clamp: 1;
+  }
+
+  .col-saree-price {
+    font-size: 0.88rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .col-saree-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+  }
+
+  .col-saree-btn {
+    padding: 0.42rem 0.25rem;
+    font-size: 0.66rem;
+    border-radius: 6px;
+    gap: 0.2rem;
+  }
+
+  .col-saree-btn svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (max-width: 359px) {
+  .col-saree-actions {
+    grid-template-columns: 1fr;
   }
 }

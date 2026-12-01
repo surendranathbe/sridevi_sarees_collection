@@ -10,7 +10,7 @@ import { SAREE_CATEGORIES } from './data/products';
 import ScrollProgressCircle from './components/ScrollProgressCircle';
 import AdminLogin from './admindashboard/AdminLogin';
 import AdminDashboard from './admindashboard/AdminDashboard';
-import { apiFetch, clearAdminSession, getAdminToken } from './utils/api';
+import { apiFetch, clearAdminSession, getAdminToken, resolveUploadImageUrl } from './utils/api';
 import silkBanner from './assets/silk-sarees-banner1.jpg';
 import pattuBanner from './assets/pattu-saree-banner1.jpg';
 import designerBanner from './assets/desginer_sarees-banner1.jpg';
@@ -177,37 +177,24 @@ const customerReviews = [
   }
 ];
 
-const ourCollections = [
-  {
-    id: 'navy-blue-silver-zari',
-    name: 'Navy Blue Silver Zari Woven Saree',
-    price: '₹1,750.00',
-    sareeImg: sareeNavyBlue,
-    modelImg: modelNavyBlue
-  },
-  {
-    id: 'dusty-plum-elephant-motif',
-    name: 'Dusty Plum Elephant Motif Zari Saree',
-    price: '₹1,050.00',
-    sareeImg: sareeDustyPlum,
-    modelImg: modelDustyPlum
-  },
-  {
-    id: 'emerald-green-navy-blue',
-    name: 'Emerald Green & Navy Blue Zari Saree',
-    price: '₹1,150.00',
-    sareeImg: sareeEmeraldGreen,
-    modelImg: modelEmeraldGreen
-  },
-  {
-    id: 'royal-blue-sky-blue',
-    name: 'Royal Blue & Sky Blue Zari Woven Saree',
-    price: '₹1,200.00',
-    sareeImg: sareeRoyalBlue,
-    modelImg: modelRoyalBlue
-  }
-  
-];
+const CATEGORY_FALLBACK_MEDIA = {
+  'royal-dola-silk': { sareeImg: sareeNavyBlue, modelImg: modelNavyBlue },
+  'banarasi-silk': { sareeImg: sareeDustyPlum, modelImg: modelDustyPlum },
+  'uppada-silk': { sareeImg: sareeEmeraldGreen, modelImg: modelEmeraldGreen },
+  'mangalagiri-pattu': { sareeImg: sareeRoyalBlue, modelImg: modelRoyalBlue },
+  'pure-handloom': { sareeImg: handloomBanner, modelImg: modelEmeraldGreen },
+  'designer-silk': { sareeImg: designerBanner, modelImg: modelDustyPlum },
+  'organza-tissue': { sareeImg: silkBanner, modelImg: modelRoyalBlue },
+  'chanderi-maheshwari': { sareeImg: pattuBanner, modelImg: modelNavyBlue },
+  'chiffon-georgette': { sareeImg: navaratriImg, modelImg: modelDustyPlum },
+  'pure-cotton': { sareeImg: lakshmiPoojaImg, modelImg: handloomBanner }
+};
+
+const HOME_SAREE_CATEGORY_CARDS = SAREE_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => ({
+  ...cat,
+  sareeImg: CATEGORY_FALLBACK_MEDIA[cat.id]?.sareeImg || silkBanner,
+  modelImg: CATEGORY_FALLBACK_MEDIA[cat.id]?.modelImg || modelNavyBlue
+}));
 
 const featuredDrapes = [
   {
@@ -420,8 +407,8 @@ function App() {
   const [selectedDrapeId, setSelectedDrapeId] = useState('pattu');
   const [isInView] = useState(true);
   const [wishlist, setWishlist] = useState({});
-  const [touchActiveId, setTouchActiveId] = useState(null);
   const [selectedBlouseCat, setSelectedBlouseCat] = useState('All Designs');
+  const [homeCatalogProducts, setHomeCatalogProducts] = useState([]);
   const aboutRef = useRef(null);
   const occasionScrollRef = useRef(null);
   const isOccasionPaused = useRef(false);
@@ -521,6 +508,23 @@ function App() {
       isMounted = false;
     };
   }, [currentView, authToken, authVerified]);
+
+  // Load live product catalog on Home view to link category counts & cover previews
+  useEffect(() => {
+    if (currentView !== 'home') return undefined;
+    let isCancelled = false;
+    apiFetch('/api/products', { method: 'GET' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((result) => {
+        if (!isCancelled && result?.success && Array.isArray(result.data)) {
+          setHomeCatalogProducts(result.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isCancelled = true;
+    };
+  }, [currentView]);
 
   const handleLoginSuccess = (token) => {
     const activeToken = token || getAdminToken();
@@ -674,73 +678,7 @@ function App() {
     }
   };
 
-  // Customer Reviews Centered Focus Carousel (Symmetrical Peeking, Focus Highlighting, Rock-solid Bounded Index)
-  const [reviewIndex, setReviewIndex] = useState(1);
-  const [isMobileOrTablet, setIsMobileOrTablet] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth <= 1059;
-    }
-    return false;
-  });
-  const isReviewPaused = useRef(false);
-  const reviewTouchStartX = useRef(0);
-  const reviewTouchEndX = useRef(0);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (typeof window === 'undefined') return;
-      setIsMobileOrTablet(window.innerWidth <= 1059);
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const maxReviewIndex = isMobileOrTablet ? 5 : 4;
-
-  const handleReviewPrev = () => {
-    setReviewIndex((prev) => (prev <= 0 ? maxReviewIndex : prev - 1));
-  };
-
-  const handleReviewNext = () => {
-    setReviewIndex((prev) => (prev >= maxReviewIndex ? 0 : prev + 1));
-  };
-
-  const handleReviewTouchStart = (e) => {
-    isReviewPaused.current = true;
-    reviewTouchStartX.current = e.touches[0].clientX;
-    reviewTouchEndX.current = e.touches[0].clientX;
-  };
-
-  const handleReviewTouchMove = (e) => {
-    reviewTouchEndX.current = e.touches[0].clientX;
-  };
-
-  const handleReviewTouchEnd = () => {
-    isReviewPaused.current = false;
-    const diff = reviewTouchStartX.current - reviewTouchEndX.current;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        handleReviewNext();
-      } else {
-        handleReviewPrev();
-      }
-    }
-    reviewTouchStartX.current = 0;
-    reviewTouchEndX.current = 0;
-  };
-
   const isPageScrolling = useRef(false);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      if (isReviewPaused.current || isPageScrolling.current) return;
-      setReviewIndex((prev) => (prev >= maxReviewIndex ? 0 : prev + 1));
-    }, 4500);
-
-    return () => clearInterval(intervalId);
-  }, [maxReviewIndex]);
 
   useEffect(() => {
     let scrollTimeout;
@@ -1290,44 +1228,64 @@ function App() {
               </button>
 
               <div className="collections-grid" ref={collectionsScrollRef}>
-                {ourCollections.map((item) => {
-                  const isFavorited = !!wishlist[item.id];
-                  const isTouchActive = touchActiveId === item.id;
+                {HOME_SAREE_CATEGORY_CARDS.map((cat) => {
+                  const isFavorited = !!wishlist[cat.id];
+                  const categoryProducts = homeCatalogProducts.filter(
+                    (p) => (p.category || p.categoryId || '').toLowerCase() === cat.id
+                  );
+                  const latestProduct = categoryProducts[0];
+                  const primaryImg = latestProduct?.firstImageUrl
+                    ? resolveUploadImageUrl(latestProduct.firstImageUrl)
+                    : cat.sareeImg;
+                  const hoverImg = latestProduct?.hoverImageUrl
+                    ? resolveUploadImageUrl(latestProduct.hoverImageUrl)
+                    : cat.modelImg;
+                  const productCount = categoryProducts.length;
 
                   return (
                     <article
-                      key={item.id}
-                      className={`collection-card ${isTouchActive ? 'touch-active' : ''}`}
-                      onClick={() => setTouchActiveId(touchActiveId === item.id ? null : item.id)}
+                      key={cat.id}
+                      className="collection-card"
+                      onClick={() => handleNavigate(`/our-collections/${cat.id}`)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleNavigate(`/our-collections/${cat.id}`);
+                        }
+                      }}
+                      aria-label={`Explore ${cat.name} collection`}
                     >
                       {/* Media Container with Saree -> Model Hover Swap */}
                       <div className="collection-media-box">
-                        {/* 1. Saree Only (Shown initially) */}
                         <img
-                          src={item.sareeImg}
-                          alt={item.name}
+                          src={primaryImg}
+                          alt={cat.name}
                           className="collection-img saree-only-img"
                           loading="lazy"
                           decoding="async"
                         />
 
-                        {/* 2. Female Model Wearing the Saree (Shown on hover) */}
                         <img
-                          src={item.modelImg}
-                          alt={`${item.name} draped on model`}
+                          src={hoverImg}
+                          alt={`${cat.name} collection preview`}
                           className="collection-img model-wearing-img"
                           loading="lazy"
                           decoding="async"
                         />
 
-                        {/* Floating Action Icons: Wishlist Heart & Bag */}
+                        {/* Category Tag Pill */}
+                        <span className="collection-cat-badge">{cat.tag}</span>
+
+                        {/* Floating Action Icons: Wishlist Heart & Open Category */}
                         <div className="collection-card-actions">
                           <button
                             type="button"
                             className={`card-action-btn ${isFavorited ? 'is-favorited' : ''}`}
                             onClick={(e) => {
                               e.stopPropagation();
-                              toggleWishlist(item.id);
+                              toggleWishlist(cat.id);
                             }}
                             aria-label={isFavorited ? 'Remove from Wishlist' : 'Add to Wishlist'}
                             title={isFavorited ? 'Added to Wishlist' : 'Add to Wishlist'}
@@ -1345,47 +1303,30 @@ function App() {
                               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                             </svg>
                           </button>
-
-                          <button
-                            type="button"
-                            className="card-action-btn"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                            }}
-                            aria-label="Add to Bag"
-                            title="Add to Bag"
-                          >
-                            <svg
-                              width="18"
-                              height="18"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="#2b0c1e"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                              <line x1="3" y1="6" x2="21" y2="6" />
-                              <path d="M16 10a4 4 0 0 1-8 0" />
-                            </svg>
-                          </button>
                         </div>
 
-                        {/* Subtle Hover/Tap Indicator */}
+                        {/* Hover Indicator */}
                         <div className="collection-drape-indicator">
-                          <span>Hover for drape</span>
+                          <span>View {cat.name} →</span>
                         </div>
                       </div>
 
-                      {/* Saree Details matching reference photo */}
+                      {/* Category Details & Direct Chain Link */}
                       <div className="collection-card-details">
-                        <h3 className="collection-saree-title" title={item.name}>
-                          {item.name}
+                        <h3 className="collection-saree-title" title={cat.name}>
+                          {cat.name}
                         </h3>
+                        <p className="collection-cat-telugu">{cat.telugu}</p>
                         <div className="collection-price-wrap">
-                          <span className="price-as-low">As low as</span>
-                          <span className="price-amount">{item.price}</span>
+                          <span className="price-as-low">
+                            {productCount > 0
+                              ? `${productCount} ${productCount === 1 ? 'Saree' : 'Sarees'}`
+                              : 'Collection'}
+                          </span>
+                          <span className="collection-explore-btn">
+                            <span>Explore</span>
+                            <span className="collection-explore-arrow" aria-hidden="true">&rarr;</span>
+                          </span>
                         </div>
                       </div>
                     </article>
@@ -1661,123 +1602,50 @@ function App() {
               </div>
             </div>
 
-            {/* Centered Focus Reviews Carousel (Symmetrical Peeking, Focus Highlighting, Infinite Seamless Slide) */}
-            <div
-              className="reviews-carousel-wrapper"
-              onMouseEnter={() => { isReviewPaused.current = true; }}
-              onMouseLeave={() => { isReviewPaused.current = false; }}
-            >
-              {/* Previous Slide Floating Button */}
-              <button
-                type="button"
-                className="reviews-carousel-btn reviews-carousel-prev"
-                onClick={handleReviewPrev}
-                aria-label="Previous review"
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-
-              {/* Viewport with touch support */}
-              <div
-                className="reviews-carousel-viewport"
-                onTouchStart={handleReviewTouchStart}
-                onTouchMove={handleReviewTouchMove}
-                onTouchEnd={handleReviewTouchEnd}
-              >
-                {/* Centered Sliding Track */}
-                <div
-                  className="reviews-carousel-track"
-                  style={{
-                    transform: `translateX(calc(-1 * (${reviewIndex} * (var(--card-width) + var(--card-gap)) + var(--focus-offset))))`,
-                    transition: 'transform 0.46s cubic-bezier(0.22, 1, 0.36, 1)'
-                  }}
-                >
-                  {customerReviews.map((rev, idx) => {
-                    const isFocus = isMobileOrTablet
-                      ? idx === reviewIndex
-                      : idx === reviewIndex || idx === reviewIndex + 1;
-                    const isLeft = idx < reviewIndex;
-                    const isRight = isMobileOrTablet ? idx > reviewIndex : idx > reviewIndex + 1;
-
-                    const handleCardClick = () => {
-                      if (isLeft || isRight) {
-                        setReviewIndex(idx);
-                      }
-                    };
-
-                    return (
-                      <article
-                        key={rev.id}
-                        className={`review-card ${isFocus ? 'in-focus' : 'is-peeking'}`}
-                        onClick={handleCardClick}
-                        role={isFocus ? 'article' : 'button'}
-                        tabIndex={isFocus ? 0 : -1}
-                        aria-label={isFocus ? undefined : (isLeft ? 'Previous review' : 'Next review')}
-                      >
-                        <div className="review-card-top">
-                          <div className="review-stars-wrap">
-                            <div className="review-stars" aria-label="5 out of 5 stars">
-                              {'★'.repeat(rev.rating)}
-                            </div>
-                            <span className="review-card-tag">{rev.tag}</span>
+            {/* Continuous Right-to-Left Scrolling Testimonials Marquee */}
+            <div className="reviews-carousel-wrapper">
+              <div className="reviews-carousel-viewport">
+                <div className="reviews-carousel-track reviews-marquee-track">
+                  {[...customerReviews, ...customerReviews].map((rev, idx) => (
+                    <article
+                      key={`${rev.id}-${idx}`}
+                      className="review-card in-focus"
+                      aria-hidden={idx >= customerReviews.length}
+                    >
+                      <div className="review-card-top">
+                        <div className="review-stars-wrap">
+                          <div className="review-stars" aria-label="5 out of 5 stars">
+                            {'★'.repeat(rev.rating)}
                           </div>
-                          <div className="review-quote-icon" aria-hidden="true">
-                            “
+                          <span className="review-card-tag">{rev.tag}</span>
+                        </div>
+                        <div className="review-quote-icon" aria-hidden="true">
+                          “
+                        </div>
+                      </div>
+
+                      <div className="review-text-wrap">
+                        <blockquote className="review-text">
+                          "{rev.text}"
+                        </blockquote>
+                      </div>
+
+                      <div className="reviewer-profile">
+                        <div className="reviewer-avatar">
+                          <span>{rev.initials}</span>
+                        </div>
+                        <div className="reviewer-details">
+                          <h4 className="reviewer-name">{rev.name}</h4>
+                          <div className="reviewer-badge-row">
+                            <span className="verified-check">✓</span>
+                            <span className="reviewer-status">{rev.location}</span>
                           </div>
                         </div>
-
-                        <div className="review-text-wrap">
-                          <blockquote className="review-text">
-                            "{rev.text}"
-                          </blockquote>
-                        </div>
-
-                        <div className="reviewer-profile">
-                          <div className="reviewer-avatar">
-                            <span>{rev.initials}</span>
-                          </div>
-                          <div className="reviewer-details">
-                            <h4 className="reviewer-name">{rev.name}</h4>
-                            <div className="reviewer-badge-row">
-                              <span className="verified-check">✓</span>
-                              <span className="reviewer-status">{rev.location}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
+                      </div>
+                    </article>
+                  ))}
                 </div>
               </div>
-
-              {/* Next Slide Floating Button */}
-              <button
-                type="button"
-                className="reviews-carousel-btn reviews-carousel-next"
-                onClick={handleReviewNext}
-                aria-label="Next review"
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Pagination Indicator Dots */}
-            <div className="reviews-pagination" role="tablist" aria-label="Review slide pagination">
-              {Array.from({ length: maxReviewIndex + 1 }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  className={`review-dot ${reviewIndex === idx ? 'active' : ''}`}
-                  onClick={() => setReviewIndex(idx)}
-                  aria-label={`Go to review slide ${idx + 1}`}
-                  role="tab"
-                  aria-selected={reviewIndex === idx}
-                />
-              ))}
             </div>
           </div>
         </section>
