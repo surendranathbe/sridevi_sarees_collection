@@ -91,9 +91,70 @@ export const apiFetch = async (endpoint, options = {}) => {
   return response;
 };
 
+const optimizeImageForUpload = (file) =>
+  new Promise((resolve) => {
+    if (typeof window === 'undefined' || typeof document === 'undefined' || file.size <= 350 * 1024) {
+      resolve(file);
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+
+    img.onload = () => {
+      try {
+        const MAX_DIM = 1600;
+        let { width, height } = img;
+        if (width > MAX_DIM || height > MAX_DIM) {
+          const scale = Math.min(MAX_DIM / width, MAX_DIM / height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          URL.revokeObjectURL(objectUrl);
+          resolve(file);
+          return;
+        }
+
+        ctx.drawImage(img, 0, 0, width, height);
+        const outputType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+        const ext = outputType === 'image/webp' ? 'webp' : 'jpg';
+
+        canvas.toBlob(
+          (blob) => {
+            URL.revokeObjectURL(objectUrl);
+            if (!blob || blob.size >= file.size) {
+              resolve(file);
+              return;
+            }
+            const baseName = file.name.replace(/\.[^.]+$/, '') || 'saree';
+            resolve(new File([blob], `${baseName}.${ext}`, { type: outputType }));
+          },
+          outputType,
+          0.84
+        );
+      } catch {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      }
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(file);
+    };
+
+    img.src = objectUrl;
+  });
+
 /**
- * Validates and uploads an image file to /api/admin/uploads.
- * Client-side checks: allows strictly JPEG, PNG, and WebP up to 5 MB.
+ * Validates, optimizes, and uploads an image file from any local drive/folder to /api/admin/uploads.
+ * Client-side checks: allows strictly JPEG, PNG, and WebP up to 15 MB (auto-compressed under 5 MB).
  * Returns the resolved full URL for display.
  *
  * @param {File} file
@@ -112,13 +173,20 @@ export const uploadImageFile = async (file) => {
     throw new Error('Invalid file format. Only JPG, PNG, and WebP images are permitted (SVG is blocked).');
   }
 
-  if (file.size > 5 * 1024 * 1024) {
+  if (file.size > 15 * 1024 * 1024) {
     const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+    throw new Error(`File size too large (${sizeMB} MB). Maximum allowed size is 15 MB.`);
+  }
+
+  const optimizedFile = await optimizeImageForUpload(file);
+
+  if (optimizedFile.size > 5 * 1024 * 1024) {
+    const sizeMB = (optimizedFile.size / (1024 * 1024)).toFixed(1);
     throw new Error(`File size too large (${sizeMB} MB). Maximum allowed size is 5 MB.`);
   }
 
   const formData = new FormData();
-  formData.append('file', file);
+  formData.append('file', optimizedFile);
 
   const response = await apiFetch('/api/admin/uploads', {
     method: 'POST',

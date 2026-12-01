@@ -69,6 +69,11 @@ public class AdminAuthService {
             throw new BadCredentialsException(GENERIC_LOGIN_ERROR);
         }
 
+        // Upgrade legacy BCrypt-12 hashes to BCrypt-10 for 4x faster future logins
+        if (admin.getPassword() != null && admin.getPassword().startsWith("$2a$12$")) {
+            admin.setPassword(passwordEncoder.encode(rawPassword));
+        }
+
         // Reset account failures on successful authentication
         rateLimitingService.resetAccountFailures(email);
 

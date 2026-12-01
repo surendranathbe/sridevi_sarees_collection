@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import logoImg from '../assets/logo_2.png';
 import './admin.css';
 
@@ -13,6 +13,13 @@ const AdminLogin = ({ onLoginSuccess, onNavigate, authError }) => {
     authError ? { type: 'error', text: authError } : null
   ));
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Pre-warm the backend server (wakes Render cold-starts while user types credentials)
+  useEffect(() => {
+    const configuredApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+    const healthUrl = configuredApiUrl ? `${configuredApiUrl}/api/health` : '/api/health';
+    fetch(healthUrl, { method: 'GET' }).catch(() => {});
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -96,20 +103,13 @@ const AdminLogin = ({ onLoginSuccess, onNavigate, authError }) => {
           })
         );
 
-        setStatusMessage({
-          type: 'success',
-          text: `Welcome, ${result.data.name || result.data.email}! Redirecting to Dashboard...`
-        });
-
-        setTimeout(() => {
-          if (onLoginSuccess) {
-            onLoginSuccess(result.data.token);
-          } else if (onNavigate) {
-            onNavigate('admin-dashboard');
-          } else {
-            window.location.href = '/admindashboard';
-          }
-        }, 350);
+        if (onLoginSuccess) {
+          onLoginSuccess(result.data.token);
+        } else if (onNavigate) {
+          onNavigate('admin-dashboard');
+        } else {
+          window.location.href = '/admindashboard';
+        }
       } else {
         setStatusMessage({
           type: 'error',

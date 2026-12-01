@@ -483,7 +483,7 @@ function App() {
   // Verify stored admin token against GET /api/auth/verify before granting access
   useEffect(() => {
     let isMounted = true;
-    if (currentView === 'admin-dashboard' && authToken) {
+    if (currentView === 'admin-dashboard' && authToken && !authVerified) {
       apiFetch('/api/auth/verify')
         .then((res) => {
           if (!res.ok) throw new Error('Verification request failed');
@@ -520,7 +520,7 @@ function App() {
     return () => {
       isMounted = false;
     };
-  }, [currentView, authToken]);
+  }, [currentView, authToken, authVerified]);
 
   const handleLoginSuccess = (token) => {
     const activeToken = token || getAdminToken();
