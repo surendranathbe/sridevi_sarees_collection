@@ -38,8 +38,23 @@ export const resolveUploadImageUrl = (url) => {
   return trimmed;
 };
 
+export const setAdminSession = (token, user) => {
+  if (typeof window === 'undefined') return;
+  if (token) {
+    localStorage.setItem('adminToken', token);
+    sessionStorage.setItem('adminToken', token);
+  }
+  if (user) {
+    const serialized = JSON.stringify(user);
+    localStorage.setItem('adminUser', serialized);
+    sessionStorage.setItem('adminUser', serialized);
+  }
+};
+
 export const clearAdminSession = () => {
   if (typeof window !== 'undefined') {
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminUser');
     sessionStorage.removeItem('adminToken');
     sessionStorage.removeItem('adminUser');
   }
@@ -47,13 +62,29 @@ export const clearAdminSession = () => {
 
 export const getAdminToken = () => {
   if (typeof window === 'undefined') return null;
-  return sessionStorage.getItem('adminToken');
+  return sessionStorage.getItem('adminToken') || localStorage.getItem('adminToken');
+};
+
+export const isJwtStructurallyValid = (token) => {
+  if (!token || typeof token !== 'string') return false;
+  const parts = token.split('.');
+  if (parts.length !== 3) return false;
+  try {
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(base64));
+    if (payload && typeof payload.exp === 'number') {
+      return payload.exp * 1000 > Date.now();
+    }
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 export const getAdminUser = () => {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = sessionStorage.getItem('adminUser');
+    const raw = sessionStorage.getItem('adminUser') || localStorage.getItem('adminUser');
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;

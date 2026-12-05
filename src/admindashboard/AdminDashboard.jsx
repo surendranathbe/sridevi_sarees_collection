@@ -5,7 +5,7 @@ import { useTypingAnimation } from '../data/typingAnimation';
 import Products from './Products';
 import EmbroideryServices from './EmbroideryServices';
 import WebsiteChanges from './websitechanges';
-import apiFetch from '../utils/api';
+import apiFetch, { clearAdminSession } from '../utils/api';
 import './admin.css';
 
 // Sidebar navigation items matching Image 2
@@ -481,8 +481,7 @@ const AdminDashboard = ({ onNavigate, onLogout }) => {
                 if (onLogout) {
                   onLogout();
                 } else {
-                  sessionStorage.removeItem('adminToken');
-                  sessionStorage.removeItem('adminUser');
+                  clearAdminSession();
                   if (onNavigate) onNavigate('admin-login');
                   else window.location.href = '/admin';
                 }

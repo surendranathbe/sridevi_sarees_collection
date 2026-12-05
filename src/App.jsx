@@ -10,7 +10,7 @@ import { SAREE_CATEGORIES } from './data/products';
 import ScrollProgressCircle from './components/ScrollProgressCircle';
 import AdminLogin from './admindashboard/AdminLogin';
 import AdminDashboard from './admindashboard/AdminDashboard';
-import { apiFetch, clearAdminSession, getAdminToken, resolveUploadImageUrl } from './utils/api';
+import { apiFetch, clearAdminSession, getAdminToken, isJwtStructurallyValid, resolveUploadImageUrl } from './utils/api';
 import silkBanner from './assets/silk-sarees-banner1.jpg';
 import pattuBanner from './assets/pattu-saree-banner1.jpg';
 import designerBanner from './assets/desginer_sarees-banner1.jpg';
@@ -36,6 +36,7 @@ import blouseRoyalBlue from './assets/blouses/blouse_royal_blue.jpg';
 import blouseWinePurple from './assets/blouses/blouse_wine_purple.jpg';
 import blouseMustardGold from './assets/blouses/blouse_mustard_gold.jpg';
 import blouseDeepTeal from './assets/blouses/blouse_deep_teal.jpg';
+import sareeAssuranceBanner from './assets/saree_section_alligment.png';
 import './App.css';
 
 const blouseCategories = ['All Designs', 'Bridal Heavy', 'Keyhole & Back', 'Peacock Motifs', 'Temple Borders'];
@@ -402,8 +403,7 @@ function App() {
   const [currentView, setCurrentView] = useState(() => parseViewFromLocation());
   const [collectionsCategory, setCollectionsCategory] = useState(() => parseCollectionsCategoryFromLocation());
   const [authToken, setAuthToken] = useState(() => getAdminToken());
-  const [isVerifyingAuth, setIsVerifyingAuth] = useState(() => (parseViewFromLocation() === 'admin-dashboard' && Boolean(getAdminToken())));
-  const [authVerified, setAuthVerified] = useState(false);
+  const [authVerified, setAuthVerified] = useState(() => isJwtStructurallyValid(getAdminToken()));
   const [selectedDrapeId, setSelectedDrapeId] = useState('pattu');
   const [isInView] = useState(true);
   const [wishlist, setWishlist] = useState({});
@@ -467,10 +467,15 @@ function App() {
     };
   }, []);
 
-  // Verify stored admin token against GET /api/auth/verify before granting access
+  // Pre-warm backend server on initial load so Render cold-starts wake up before admin login
+  useEffect(() => {
+    apiFetch('/api/health', { method: 'GET' }).catch(() => {});
+  }, []);
+
+  // Silently verify stored admin token against GET /api/auth/verify in background
   useEffect(() => {
     let isMounted = true;
-    if (currentView === 'admin-dashboard' && authToken && !authVerified) {
+    if (currentView === 'admin-dashboard' && authToken) {
       apiFetch('/api/auth/verify')
         .then((res) => {
           if (!res.ok) throw new Error('Verification request failed');
@@ -488,26 +493,13 @@ function App() {
           }
         })
         .catch(() => {
-          if (isMounted) {
-            clearAdminSession();
-            setAuthToken(null);
-            setAuthVerified(false);
-          }
-        })
-        .finally(() => {
-          if (isMounted) {
-            setIsVerifyingAuth(false);
-          }
+          // Keep optimistic session if network temporarily fails; 401 is already handled by apiFetch
         });
-    } else if (currentView !== 'admin-dashboard') {
-      setTimeout(() => {
-        if (isMounted) setIsVerifyingAuth(false);
-      }, 0);
     }
     return () => {
       isMounted = false;
     };
-  }, [currentView, authToken, authVerified]);
+  }, [currentView, authToken]);
 
   // Load live product catalog on Home view to link category counts & cover previews
   useEffect(() => {
@@ -827,17 +819,7 @@ function App() {
         <AdminLogin
           onLoginSuccess={handleLoginSuccess}
           onNavigate={handleNavigate}
-          authError="Access Denied: Please sign in with administrator credentials to view the dashboard."
         />
-      );
-    }
-
-    if (isVerifyingAuth) {
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', minHeight: '60vh', fontFamily: 'serif', color: '#800020' }}>
-          <div style={{ fontSize: '2rem', marginBottom: '0.85rem' }}>✨</div>
-          <p style={{ letterSpacing: '0.05em', fontSize: '1.05rem', margin: 0 }}>Verifying administrator session...</p>
-        </div>
       );
     }
 
@@ -1577,6 +1559,21 @@ function App() {
                 <span>&rarr;</span>
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* =========================================================
+            SERVICE ASSURANCE BANNER (COD, DELIVERY, QUALITY, RETURNS)
+            ========================================================= */}
+        <section className="service-assurance-section" aria-label="Store Service Guarantees">
+          <div className="service-assurance-inner">
+            <img
+              src={sareeAssuranceBanner}
+              alt="Cash On Delivery On Every Order, 2-7 Days Delivery, Quality Assured Satisfaction Guaranteed, Returns Accepted Within 2 Days Of Delivery"
+              className="service-assurance-img"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </section>
 

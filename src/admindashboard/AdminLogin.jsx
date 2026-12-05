@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import logoImg from '../assets/logo_2.png';
+import { setAdminSession } from '../utils/api';
 import './admin.css';
 
 const AdminLogin = ({ onLoginSuccess, onNavigate, authError }) => {
@@ -9,10 +10,9 @@ const AdminLogin = ({ onLoginSuccess, onNavigate, authError }) => {
   });
 
   const [showPassword, setShowPassword] = useState(false);
-  const [statusMessage, setStatusMessage] = useState(() => (
-    authError ? { type: 'error', text: authError } : null
-  ));
+  const [statusMessage, setStatusMessage] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const effectiveStatusMessage = statusMessage || (authError ? { type: 'error', text: authError } : null);
 
   // Pre-warm the backend server (wakes Render cold-starts while user types credentials)
   useEffect(() => {
@@ -93,15 +93,11 @@ const AdminLogin = ({ onLoginSuccess, onNavigate, authError }) => {
       }
 
       if (response.ok && result.success && result.data && result.data.token) {
-        // Securely persist JWT token and admin info in sessionStorage (omit role)
-        sessionStorage.setItem('adminToken', result.data.token);
-        sessionStorage.setItem(
-          'adminUser',
-          JSON.stringify({
-            email: result.data.email,
-            name: result.data.name
-          })
-        );
+        // Persist JWT token and admin info across tabs (omit role)
+        setAdminSession(result.data.token, {
+          email: result.data.email,
+          name: result.data.name
+        });
 
         if (onLoginSuccess) {
           onLoginSuccess(result.data.token);
@@ -146,14 +142,14 @@ const AdminLogin = ({ onLoginSuccess, onNavigate, authError }) => {
         </div>
 
         {/* Feedback Banner */}
-        {statusMessage && (
+        {effectiveStatusMessage && (
           <div
-            className={`admin-alert-banner ${statusMessage.type}`}
+            className={`admin-alert-banner ${effectiveStatusMessage.type}`}
             style={{ marginBottom: '1.25rem' }}
             role="alert"
           >
-            <span>{statusMessage.type === 'success' ? '✓' : '⚠️'}</span>
-            <span>{statusMessage.text}</span>
+            <span>{effectiveStatusMessage.type === 'success' ? '✓' : '⚠️'}</span>
+            <span>{effectiveStatusMessage.text}</span>
           </div>
         )}
 

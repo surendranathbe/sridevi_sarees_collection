@@ -23,12 +23,10 @@
   transform: translateX(-50%);
   width: min(800px, 95vw);
   height: 400px;
-  background: radial-gradient(
-    ellipse,
-    rgba(223, 183, 108, 0.22) 0%,
-    rgba(143, 32, 83, 0.08) 50%,
-    transparent 75%
-  );
+  background: radial-gradient(ellipse,
+      rgba(223, 183, 108, 0.22) 0%,
+      rgba(143, 32, 83, 0.08) 50%,
+      transparent 75%);
   filter: blur(50px);
   pointer-events: none;
 }
@@ -96,9 +94,12 @@
 }
 
 @keyframes floatBounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(6px);
   }
@@ -108,8 +109,9 @@
   .hero-main-title {
     font-size: 2.2rem;
   }
+
   .hero-scroll-canvas {
-    padding-top: 110px;
+    padding-top: 90px;
   }
 }
 
@@ -121,7 +123,7 @@
   width: 100%;
   max-width: 100%;
   background: radial-gradient(ellipse at 85% 20%, rgba(223, 183, 108, 0.15) 0%, transparent 60%),
-              linear-gradient(180deg, #fdfaf6 0%, #faf3e8 100%);
+    linear-gradient(180deg, #fdfaf6 0%, #faf3e8 100%);
   border-top: 1px solid rgba(198, 146, 62, 0.25);
   border-bottom: 1px solid rgba(198, 146, 62, 0.25);
   padding: 2.2rem 2.5rem;
@@ -445,46 +447,56 @@
     width: 100%;
     box-sizing: border-box;
   }
+
   .about-container {
     grid-template-columns: 1fr;
     gap: 1.75rem;
     width: 100%;
     padding: 0;
   }
+
   .about-visual-col {
     max-width: 360px;
     width: 100%;
     margin: 0 auto;
   }
+
   .about-showcase-img {
     height: clamp(260px, 65vw, 360px);
   }
+
   .about-content-col {
     width: 100%;
     text-align: center;
     align-items: center;
     gap: 0.85rem;
   }
+
   .about-eyebrow {
     align-self: center;
   }
+
   .about-title {
     font-size: clamp(1.6rem, 5.5vw, 2rem);
   }
+
   .about-desc {
     font-size: 0.88rem;
     line-height: 1.55;
     max-width: 480px;
   }
+
   .about-grid {
     grid-template-columns: 1fr;
     width: 100%;
     max-width: 420px;
     gap: 0.65rem;
   }
+
   .about-card {
     text-align: left;
   }
+
   .about-stats {
     width: 100%;
     max-width: 420px;
@@ -493,12 +505,14 @@
     gap: 0.75rem;
     text-align: center;
   }
+
   .about-actions {
     width: 100%;
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
+
   .about-btn-primary,
   .about-btn-secondary {
     width: 100%;
@@ -632,7 +646,7 @@ html {
   position: relative;
   width: 100%;
   background-color: #faf6ef;
-  background-image: 
+  background-image:
     radial-gradient(ellipse 60% 40% at 50% 10%, rgba(223, 183, 108, 0.16) 0%, transparent 60%),
     radial-gradient(circle at 10% 90%, rgba(143, 32, 83, 0.06) 0%, transparent 50%),
     radial-gradient(circle at 90% 85%, rgba(198, 146, 62, 0.1) 0%, transparent 50%);
@@ -748,9 +762,9 @@ html {
   background: #1a0613;
   box-shadow: 0 10px 28px rgba(43, 12, 30, 0.12);
   border: 1px solid rgba(198, 146, 62, 0.32);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              box-shadow 0.4s ease, 
-              border-color 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
   cursor: pointer;
   box-sizing: border-box;
 }
@@ -797,13 +811,11 @@ html {
 .occasion-card-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(22, 3, 15, 0.95) 0%,
-    rgba(22, 3, 15, 0.62) 42%,
-    rgba(0, 0, 0, 0.08) 72%,
-    transparent 100%
-  );
+  background: linear-gradient(to top,
+      rgba(22, 3, 15, 0.95) 0%,
+      rgba(22, 3, 15, 0.62) 42%,
+      rgba(0, 0, 0, 0.08) 72%,
+      transparent 100%);
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
@@ -1322,6 +1334,7 @@ html {
   line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 2.7em;
@@ -1355,10 +1368,12 @@ html {
   .our-collections-section {
     padding: 4rem 1.5rem;
   }
+
   .collections-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
+
   .collections-title {
     font-size: 1.85rem;
   }
@@ -1369,22 +1384,27 @@ html {
   .our-collections-section {
     padding: 3rem 0.75rem 3.5rem;
   }
+
   .collections-header {
     margin-bottom: 2rem;
     padding: 0 0.5rem;
   }
+
   .collections-title {
     font-size: 1.45rem;
   }
+
   .collections-subtitle {
     font-size: 0.82rem;
   }
+
   .collections-slider-wrap {
     position: relative;
     width: 100%;
     padding: 0 2rem;
     box-sizing: border-box;
   }
+
   .collections-nav-btn {
     display: flex !important;
     align-items: center;
@@ -1402,12 +1422,15 @@ html {
     z-index: 10;
     cursor: pointer;
   }
+
   .collections-nav-prev {
     left: 0;
   }
+
   .collections-nav-next {
     right: 0;
   }
+
   .collections-grid {
     display: flex !important;
     overflow-x: auto;
@@ -1419,9 +1442,11 @@ html {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
+
   .collections-grid::-webkit-scrollbar {
     display: none;
   }
+
   .collection-card {
     flex: 0 0 100% !important;
     min-width: 100% !important;
@@ -1431,6 +1456,7 @@ html {
     scroll-snap-stop: always;
     padding: 0 0.4rem;
   }
+
   .collection-media-box {
     width: 100%;
     max-width: 310px;
@@ -1441,12 +1467,14 @@ html {
     box-shadow: 0 8px 24px rgba(43, 12, 30, 0.08);
     border: 1px solid rgba(216, 195, 165, 0.5);
   }
+
   .collection-card-details {
     max-width: 310px;
     margin: 0.75rem auto 0;
     text-align: center;
     width: 100%;
   }
+
   .collection-saree-title {
     font-size: 0.95rem;
     font-weight: 600;
@@ -1456,31 +1484,38 @@ html {
     display: block;
     white-space: normal;
   }
+
   .collection-price-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
   }
+
   .price-as-low {
     font-size: 0.74rem;
   }
+
   .price-amount {
     font-size: 0.88rem;
   }
+
   .collection-card-actions {
     top: 10px;
     right: 10px;
     gap: 6px;
   }
+
   .card-action-btn {
     width: 32px;
     height: 32px;
   }
+
   .card-action-btn svg {
     width: 15px;
     height: 15px;
   }
+
   .collection-drape-indicator {
     opacity: 0.85;
     font-size: 0.58rem;
@@ -1496,9 +1531,9 @@ html {
 .blouse-section {
   position: relative;
   width: 100%;
-  padding: 5.5rem 2rem 6rem;
+  padding: 4.5rem 2rem 2.5rem;
   background: radial-gradient(ellipse at 15% 10%, rgba(223, 183, 108, 0.12) 0%, transparent 50%),
-              linear-gradient(180deg, #fdfaf6 0%, #f7f2ea 100%);
+    linear-gradient(180deg, #fdfaf6 0%, #f7f2ea 100%);
   border-top: 1px solid rgba(198, 146, 62, 0.25);
   box-sizing: border-box;
 }
@@ -2011,19 +2046,24 @@ html {
   .blouse-section {
     padding: 4.5rem 1.5rem 5rem;
   }
+
   .blouse-showcase-layout {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+
   .blouse-cards-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .blouse-cards-grid.full-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .blouse-title {
     font-size: 1.85rem;
   }
+
   .blouse-mobile-slider-wrap {
     display: none !important;
   }
@@ -2034,28 +2074,35 @@ html {
   .blouse-section {
     padding: 3.5rem 0.75rem 4rem;
   }
+
   .blouse-header {
     margin-bottom: 2rem;
     padding: 0 0.5rem;
   }
+
   .blouse-title {
     font-size: 1.45rem;
     line-height: 1.35;
   }
+
   .blouse-subtitle {
     font-size: 0.82rem;
   }
+
   .blouse-filter-bar {
     gap: 0.45rem;
     margin-bottom: 1.5rem;
   }
+
   .blouse-filter-btn {
     font-size: 0.72rem;
     padding: 0.4rem 0.9rem;
   }
+
   .blouse-desktop-layout {
     display: none !important;
   }
+
   .blouse-mobile-slider-wrap {
     display: flex !important;
     position: relative;
@@ -2064,6 +2111,7 @@ html {
     box-sizing: border-box;
     margin-bottom: 2.5rem;
   }
+
   .blouse-mobile-slider-track {
     display: flex !important;
     overflow-x: auto;
@@ -2075,9 +2123,11 @@ html {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
+
   .blouse-mobile-slider-track::-webkit-scrollbar {
     display: none;
   }
+
   .blouse-mobile-card {
     flex: 0 0 100% !important;
     min-width: 100% !important;
@@ -2089,6 +2139,7 @@ html {
     display: flex;
     justify-content: center;
   }
+
   .blouse-mobile-card-inner {
     position: relative;
     display: flex;
@@ -2102,12 +2153,15 @@ html {
     max-width: 320px;
     margin: 0 auto;
   }
+
   .blouse-mobile-card-inner .blouse-media-frame {
     aspect-ratio: 4 / 3.3;
   }
+
   .blouse-mobile-card-inner .blouse-card-info {
     padding: 0.85rem 0.85rem 0.95rem;
   }
+
   .blouse-mobile-card-inner .blouse-item-name {
     font-size: 0.9rem;
     font-weight: 600;
@@ -2115,24 +2169,30 @@ html {
     white-space: normal;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     line-height: 1.35;
   }
+
   .blouse-mobile-card-inner .blouse-item-fabric {
     font-size: 0.74rem;
     margin-bottom: 0.65rem;
   }
+
   .blouse-mobile-card-inner .current-price {
     font-size: 0.92rem;
   }
+
   .blouse-mobile-card-inner .was-price {
     font-size: 0.72rem;
   }
+
   .blouse-mobile-card-inner .blouse-quick-book-btn {
     font-size: 0.72rem;
     padding: 0.35rem 0.85rem;
   }
+
   .blouse-nav-btn {
     display: flex !important;
     align-items: center;
@@ -2150,18 +2210,22 @@ html {
     z-index: 10;
     cursor: pointer;
   }
+
   .blouse-nav-prev {
     left: 0;
   }
+
   .blouse-nav-next {
     right: 0;
   }
+
   .blouse-tailoring-strip {
     flex-direction: column;
     text-align: center;
     gap: 1rem;
     padding: 1.25rem 1rem;
   }
+
   .tailoring-strip-icon {
     margin: 0 auto;
   }
@@ -2176,7 +2240,7 @@ html {
   width: 100%;
   padding: 2rem 1.5rem 2.25rem;
   background: radial-gradient(ellipse at 50% 10%, rgba(223, 183, 108, 0.22) 0%, transparent 65%),
-              linear-gradient(180deg, #faf5ec 0%, #fefcf9 40%, #f5ece0 100%);
+    linear-gradient(180deg, #faf5ec 0%, #fefcf9 40%, #f5ece0 100%);
   border-top: 1px solid rgba(198, 146, 62, 0.35);
   box-sizing: border-box;
   overflow: hidden;
@@ -2283,6 +2347,7 @@ html {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -2349,9 +2414,9 @@ html {
   opacity: 0.52;
   transform: scale(0.95);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.45s ease,
-              box-shadow 0.45s ease,
-              border-color 0.45s ease;
+    opacity 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
   user-select: none;
   content-visibility: visible !important;
   contain: none !important;
@@ -2627,24 +2692,29 @@ html {
   .reviews-section {
     padding: 1.75rem 1rem 2rem;
   }
+
   .reviews-carousel-wrapper {
     --card-width: 330px;
     --card-gap: 1.15rem;
     padding: 0.5rem 0 0.75rem;
   }
+
   .review-card {
     height: 285px;
     min-height: 285px;
     max-height: 285px;
     padding: 1.35rem 1.3rem 1.15rem;
   }
+
   .review-text-wrap {
     height: 112px;
     max-height: 112px;
   }
+
   .reviews-title {
     font-size: 1.9rem;
   }
+
   .reviews-tagline {
     font-size: 1.2rem;
   }
@@ -2655,31 +2725,39 @@ html {
   .reviews-section {
     padding: 1.5rem 0.5rem 1.75rem;
   }
+
   .reviews-header {
     margin-bottom: 1rem;
     padding: 0 0.5rem;
   }
+
   .reviews-title {
     font-size: 1.4rem;
     line-height: 1.3;
     margin-bottom: 0.6rem;
   }
+
   .reviews-tagline {
     font-size: 1.05rem;
   }
+
   .reviews-rating-pill {
     padding: 0.35rem 0.9rem;
     gap: 0.45rem;
   }
+
   .reviews-rating-pill .stars {
     font-size: 0.92rem;
   }
+
   .reviews-rating-pill .rating-score {
     font-size: 0.82rem;
   }
+
   .reviews-rating-pill .verified-text {
     font-size: 0.72rem;
   }
+
   .reviews-carousel-wrapper {
     --card-width: min(295px, 78vw);
     --card-gap: 0.9rem;
@@ -2687,9 +2765,11 @@ html {
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
   }
+
   .reviews-marquee-track {
     animation-duration: 28s;
   }
+
   .review-card {
     height: 275px;
     min-height: 275px;
@@ -2697,54 +2777,68 @@ html {
     padding: 1.2rem 1.15rem 1.05rem;
     border-radius: 14px;
   }
+
   .review-text-wrap {
     height: 112px;
     max-height: 112px;
     margin: 0.2rem 0 0.65rem;
     padding-right: 4px;
   }
+
   .review-card-top {
     margin-bottom: 0.65rem;
   }
+
   .review-stars {
     font-size: 1.05rem;
   }
+
   .review-card-tag {
     font-size: 0.62rem;
     padding: 0.18rem 0.5rem;
   }
+
   .review-quote-icon {
     font-size: 2.3rem;
   }
+
   .review-text {
     font-size: 0.88rem;
     line-height: 1.55;
   }
+
   .reviewer-profile {
     padding-top: 0.85rem;
     gap: 0.75rem;
   }
+
   .reviewer-avatar {
     width: 42px;
     height: 42px;
     font-size: 0.95rem;
   }
+
   .reviewer-name {
     font-size: 1.02rem;
   }
+
   .reviewer-status {
     font-size: 0.74rem;
   }
+
   .reviews-carousel-btn {
     width: 36px;
     height: 36px;
   }
+
   .reviews-carousel-prev {
     left: 4px;
   }
+
   .reviews-carousel-next {
     right: 4px;
   }
+
   .reviews-pagination {
     margin-top: 1.5rem;
   }
@@ -2880,9 +2974,9 @@ html {
   box-sizing: border-box;
   z-index: 1000;
   transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              backdrop-filter 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Solid Luxury Styling Matching Image 2 */
@@ -2899,7 +2993,7 @@ html {
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(198, 146, 62, 0.32);
   box-shadow: 0 8px 32px rgba(58, 10, 36, 0.1),
-              0 2px 8px rgba(0, 0, 0, 0.03);
+    0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 /* =========================================================
@@ -2973,9 +3067,17 @@ html {
 }
 
 @keyframes sparkleRotate {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.2); }
-  100% { transform: rotate(360deg) scale(1); }
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.2);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
 }
 
 /* Phone Ring/Pulse Animation */
@@ -2985,12 +3087,31 @@ html {
 }
 
 @keyframes phoneRing {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  10% { transform: scale(1.15) rotate(14deg); }
-  20% { transform: scale(1.15) rotate(-14deg); }
-  30% { transform: scale(1.15) rotate(10deg); }
-  40% { transform: scale(1.15) rotate(-10deg); }
-  50% { transform: scale(1) rotate(0deg); }
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  10% {
+    transform: scale(1.15) rotate(14deg);
+  }
+
+  20% {
+    transform: scale(1.15) rotate(-14deg);
+  }
+
+  30% {
+    transform: scale(1.15) rotate(10deg);
+  }
+
+  40% {
+    transform: scale(1.15) rotate(-10deg);
+  }
+
+  50% {
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 /* Location Pin Bounce Animation */
@@ -2999,24 +3120,35 @@ html {
 }
 
 @keyframes pinBounce {
-  0%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-4px) scale(1.05); }
-  50% { transform: translateY(0); }
-  70% { transform: translateY(-2px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-4px) scale(1.05);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  70% {
+    transform: translateY(-2px);
+  }
 }
 
 /* Delicate Top Gold Shimmer Filament */
 .navbar-gold-filament {
   height: 2px;
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(198, 146, 62, 0.3) 15%,
-    rgba(223, 183, 108, 0.95) 50%,
-    rgba(198, 146, 62, 0.3) 85%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(198, 146, 62, 0.3) 15%,
+      rgba(223, 183, 108, 0.95) 50%,
+      rgba(198, 146, 62, 0.3) 85%,
+      transparent 100%);
 }
 
 /* =========================================================
@@ -3097,12 +3229,10 @@ html {
   transform: translateX(-50%) scaleX(0);
   width: 100%;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    rgba(198, 146, 62, 0.4),
-    #c6923e 50%,
-    rgba(198, 146, 62, 0.4)
-  );
+  background: linear-gradient(90deg,
+      rgba(198, 146, 62, 0.4),
+      #c6923e 50%,
+      rgba(198, 146, 62, 0.4));
   border-radius: 2px;
   transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
   transform-origin: center;
@@ -3158,11 +3288,9 @@ html {
   width: 115%;
   height: 115%;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(223, 183, 108, 0.32) 0%,
-    rgba(223, 183, 108, 0) 70%
-  );
+  background: radial-gradient(circle,
+      rgba(223, 183, 108, 0.32) 0%,
+      rgba(223, 183, 108, 0) 70%);
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -3198,12 +3326,10 @@ html {
   display: inline-block;
   width: 1px;
   height: 20px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(198, 146, 62, 0.45),
-    transparent
-  );
+  background: linear-gradient(to bottom,
+      transparent,
+      rgba(198, 146, 62, 0.45),
+      transparent);
   margin-right: 0.35rem;
 }
 
@@ -3694,7 +3820,7 @@ html {
   overflow: hidden;
   background-color: #faf6ef;
   /* Luxurious warm cream, champagne & soft gold ambient background */
-  background-image: 
+  background-image:
     radial-gradient(ellipse 60% 50% at 10% 20%, rgba(223, 183, 108, 0.18) 0%, transparent 60%),
     radial-gradient(ellipse 65% 55% at 90% 40%, rgba(143, 32, 83, 0.09) 0%, transparent 65%),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.65) 0%, transparent 70%),
@@ -3870,10 +3996,12 @@ html {
     transform: translateY(18px);
     filter: blur(3px);
   }
+
   60% {
     opacity: 0.9;
     filter: blur(0);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -3898,6 +4026,7 @@ html {
     opacity: 0;
     transform: translateY(10px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -3905,6 +4034,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .saree-letter-char,
   .saree-hero-intro.is-entering .saree-eyebrow-text,
   .saree-hero-intro.is-entering .saree-hero-subheadline,
@@ -4156,12 +4286,10 @@ html {
 .saree-backdrop-fabric-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(250, 246, 239, 0.2) 0%,
-    rgba(250, 246, 239, 0.85) 75%,
-    #faf6ef 100%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(250, 246, 239, 0.2) 0%,
+      rgba(250, 246, 239, 0.85) 75%,
+      #faf6ef 100%);
 }
 
 /* Carousel 3D Overlapping Stage */
@@ -4184,13 +4312,13 @@ html {
   transform-origin: center center;
   will-change: transform, opacity, box-shadow;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.85s ease;
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.85s ease;
 }
 
 /* Main Active Foreground Card */
 .saree-carousel-card.is-active-main {
-  box-shadow: 
+  box-shadow:
     0 24px 60px -12px rgba(43, 12, 30, 0.28),
     0 12px 24px -4px rgba(0, 0, 0, 0.12),
     0 0 0 1px rgba(255, 255, 255, 0.7);
@@ -4199,7 +4327,7 @@ html {
 
 /* Stacked Overlapping Cards */
 .saree-carousel-card.is-stacked-card {
-  box-shadow: 
+  box-shadow:
     0 16px 40px -10px rgba(43, 12, 30, 0.2),
     0 6px 14px rgba(0, 0, 0, 0.08);
 }
@@ -4300,7 +4428,7 @@ html {
 
 .saree-play-btn-circle svg {
   margin-left: 3px;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .saree-card-play-btn:hover .saree-play-btn-circle {
@@ -4456,6 +4584,7 @@ html {
   .saree-carousel-card {
     width: 310px;
   }
+
   .saree-carousel-stage {
     height: 555px;
   }
@@ -4466,12 +4595,15 @@ html {
   .saree-hero-headline {
     font-size: 3.4rem;
   }
+
   .saree-hero-subheadline {
     font-size: 1.45rem;
   }
+
   .saree-carousel-card {
     width: 260px;
   }
+
   .saree-carousel-stage {
     height: 480px;
   }
@@ -4822,19 +4954,22 @@ html {
 }
 
 @keyframes aboutHeroZoom {
-  0% { transform: scale(1.02); }
-  100% { transform: scale(1.08); }
+  0% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1.08);
+  }
 }
 
 .about-hero-gradient-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(25, 4, 17, 0.72) 0%,
-    rgba(38, 5, 25, 0.78) 55%,
-    rgba(20, 2, 13, 0.88) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(25, 4, 17, 0.72) 0%,
+      rgba(38, 5, 25, 0.78) 55%,
+      rgba(20, 2, 13, 0.88) 100%);
 }
 
 .about-hero-content-wrap {
@@ -4950,6 +5085,7 @@ html {
     opacity: 0;
     transform: translateY(20px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -4966,7 +5102,8 @@ html {
   padding: 3.75rem 2rem 4.0rem;
   background: #ffffff;
   position: relative;
-  overflow: hidden; /* Prevent any scrolling effects */
+  overflow: hidden;
+  /* Prevent any scrolling effects */
 }
 
 .about-story-container {
@@ -4975,7 +5112,8 @@ html {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3.5rem;
-  align-items: center; /* Neat, balanced vertical alignment */
+  align-items: center;
+  /* Neat, balanced vertical alignment */
 }
 
 .about-story-image-col {
@@ -5141,7 +5279,8 @@ html {
 
 .story-lead-text {
   font-size: 0.98rem !important;
-  color: #16120f !important; /* Bright, crystal-clear dark contrast */
+  color: #16120f !important;
+  /* Bright, crystal-clear dark contrast */
   font-weight: 500 !important;
   line-height: 1.7 !important;
 }
@@ -5155,7 +5294,8 @@ html {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.93rem;
   line-height: 1.68;
-  color: #241d18; /* High-contrast, bright visibility */
+  color: #241d18;
+  /* High-contrast, bright visibility */
   margin: 0;
   letter-spacing: 0.01em;
 }
@@ -5425,7 +5565,7 @@ html {
 .purpose-content-area {
   padding: 3rem max(2rem, 5vw) 3rem 3.5rem;
   background: radial-gradient(circle at 92% 12%, rgba(223, 183, 108, 0.12) 0%, transparent 60%),
-              linear-gradient(180deg, #ffffff 0%, #fefcf9 100%);
+    linear-gradient(180deg, #ffffff 0%, #fefcf9 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -5445,6 +5585,7 @@ html {
     opacity: 0;
     transform: translateY(14px) scale(0.99);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -5616,6 +5757,7 @@ html {
     opacity: 0;
     transform: translateY(10px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -5937,11 +6079,9 @@ html {
 .about-cta-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(21, 2, 13, 0.85) 0%,
-    rgba(38, 5, 25, 0.9) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(21, 2, 13, 0.85) 0%,
+      rgba(38, 5, 25, 0.9) 100%);
 }
 
 .about-cta-container {
@@ -6039,10 +6179,12 @@ html {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
   }
+
   .story-image-inner {
     height: 360px;
     max-height: 360px;
   }
+
   .philosophy-category-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
@@ -6054,50 +6196,62 @@ html {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+
   .about-story-image-col {
     max-width: 600px;
     margin: 0 auto;
     width: 100%;
   }
+
   .story-image-inner {
     height: 320px;
     max-height: 320px;
   }
+
   .about-story-text-col {
     padding-left: 0;
   }
+
   .craft-split-layout {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
+
   .craft-image-wrap {
     max-width: 500px;
     margin: 0 auto;
   }
+
   .craft-main-image {
     height: 360px;
   }
+
   .philosophy-category-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .purpose-showcase-box {
     grid-template-columns: 1fr;
     min-height: auto;
   }
+
   .purpose-sidebar {
     border-right: none;
     border-bottom: 1.5px solid rgba(198, 146, 62, 0.22);
     padding: 1.5rem 1.25rem;
   }
+
   .purpose-sidebar-tabs {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
+
   .purpose-tab-item {
     flex: 1 1 calc(33.333% - 0.75rem);
     min-width: 200px;
   }
+
   .purpose-content-area {
     padding: 2.25rem 2rem;
   }
@@ -6107,46 +6261,58 @@ html {
   .about-page-wrapper {
     padding-top: 115px;
   }
+
   .about-hero-subbanner {
     height: 320px;
     min-height: 320px;
   }
+
   .story-image-inner {
     height: 260px;
     max-height: 260px;
   }
+
   .purpose-sidebar-tabs {
     flex-direction: column;
   }
+
   .purpose-tab-item {
     flex: 1 1 auto;
     width: 100%;
   }
+
   .purpose-tab-item.is-active {
     transform: translateX(3px);
   }
+
   .purpose-content-area {
     padding: 1.85rem 1.25rem;
   }
+
   .content-highlights-grid {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
+
   .content-heading {
     font-size: 1.6rem;
   }
+
   .statement-text {
     font-size: 1rem;
   }
+
   .story-floating-card {
     position: static;
     margin-top: 0.85rem;
     padding: 0.75rem 1rem;
   }
+
   .about-cta-btn-group {
     flex-direction: column;
     width: 100%;
   }
+
   .about-btn-primary,
   .about-btn-secondary {
     width: 100%;
@@ -6159,12 +6325,15 @@ html {
     height: 290px;
     min-height: 290px;
   }
+
   .philosophy-category-grid {
     grid-template-columns: 1fr;
   }
+
   .story-primary-img {
     height: 360px;
   }
+
   .craft-main-image {
     height: 280px;
   }
@@ -6172,6 +6341,7 @@ html {
 
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
+
   .about-hero-bg-image,
   .about-hero-content-wrap,
   .value-entry-row {
@@ -6191,7 +6361,8 @@ html {
    ========================================================================== */
 
 .contact-page-wrapper {
-  padding-top: 130px; /* Offset for sticky header */
+  padding-top: 130px;
+  /* Offset for sticky header */
   background: #ffffff;
   color: #2b231e;
   min-height: 100vh;
@@ -6241,7 +6412,7 @@ html {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at center, rgba(42, 11, 29, 0.65) 0%, rgba(20, 5, 14, 0.88) 100%),
-              linear-gradient(180deg, rgba(74, 16, 29, 0.5) 0%, rgba(20, 5, 14, 0.8) 100%);
+    linear-gradient(180deg, rgba(74, 16, 29, 0.5) 0%, rgba(20, 5, 14, 0.8) 100%);
 }
 
 .contact-hero-content-wrap {
@@ -6815,6 +6986,7 @@ html {
   margin: 0;
   line-height: 1.45;
 }
+
 .mail-preview-table-card {
   background: #ffffff;
   border: 1.5px solid var(--about-gold);
@@ -7161,6 +7333,7 @@ html {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
+
   .contact-split-box {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -7171,30 +7344,37 @@ html {
   .contact-page-wrapper {
     padding-top: 115px;
   }
+
   .contact-hero-subbanner {
     height: 180px;
     min-height: 180px;
   }
+
   .contact-cards-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
+
   .form-row-duo {
     grid-template-columns: 1fr;
   }
+
   .form-submit-row {
     flex-direction: column;
   }
+
   .form-submit-btn,
   .form-whatsapp-direct-btn {
     width: 100%;
     justify-content: center;
   }
+
   .specialities-inner-bar {
     flex-direction: column;
     text-align: center;
     gap: 1.25rem;
   }
+
   .specialities-pills {
     justify-content: center;
   }
@@ -7574,24 +7754,29 @@ html {
   .footer-container {
     padding: 1.25rem 1rem 0.75rem;
   }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
     margin-bottom: 1.5rem;
   }
+
   .footer-bottom-bar {
     flex-direction: column;
     text-align: center;
     gap: 0.75rem;
   }
+
   .footer-bottom-left {
     align-items: center;
     text-align: center;
   }
+
   .footer-bottom-right {
     justify-content: center;
     width: 100%;
   }
+
   .footer-credit-box {
     justify-content: center;
     text-align: center;
@@ -7619,6 +7804,7 @@ html {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -7641,6 +7827,7 @@ html {
   from {
     transform: translateX(100%);
   }
+
   to {
     transform: translateX(0);
   }
@@ -7859,6 +8046,7 @@ html {
   line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -8207,6 +8395,7 @@ html {
    Compact, equal-height 2-col product & category grids maximizing above-the-fold visibility
    ========================================================================== */
 @media (max-width: 768px) {
+
   /* 1. Compact Section Vertical Rhythm */
   .occasion-section,
   .our-collections-section,
@@ -8449,6 +8638,7 @@ html {
     white-space: normal !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
   }
@@ -8503,5 +8693,54 @@ html {
     border: 1px solid rgba(198, 146, 62, 0.55) !important;
     box-sizing: border-box !important;
     white-space: nowrap !important;
+  }
+}
+
+/* =========================================================
+   SERVICE ASSURANCE BANNER (Exact Edge Match, Zero Overlay)
+   ========================================================= */
+.service-assurance-section {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fae3df;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-top: 1px solid rgba(198, 146, 62, 0.25);
+  border-bottom: 1px solid rgba(198, 146, 62, 0.25);
+}
+
+.service-assurance-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  line-height: 0;
+  background: transparent;
+}
+
+.service-assurance-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .service-assurance-section {
+    padding: 0;
+  }
+
+  .service-assurance-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 0;
   }
 }
