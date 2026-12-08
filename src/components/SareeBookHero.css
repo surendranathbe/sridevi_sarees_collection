@@ -1,0 +1,1158 @@
+/* ==========================================================================
+   SRIDEVI SAREES - 3D HARDCOVER DIGITAL SAREE ALBUM HERO
+   ========================================================================== */
+
+:root {
+  --navbar-height: 126px;
+  --book-teal: #075B5B;
+  --deep-burgundy: #4B0929;
+  --royal-maroon: #632243;
+  --antique-gold: #C6A04A;
+  --ivory-paper: #FFF8E9;
+  --warm-cream: #FAF3E7;
+  --text-primary: #3B1427;
+}
+
+.saree-book-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 540px;
+  max-height: 940px;
+  padding-top: calc(var(--navbar-height) + 12px);
+  padding-bottom: 16px;
+  background-color: var(--deep-burgundy);
+  background-image:
+    radial-gradient(ellipse 75% 65% at 15% 20%, rgba(154, 24, 72, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 85% 80%, rgba(198, 160, 74, 0.14) 0%, transparent 70%),
+    linear-gradient(135deg, #3a061e 0%, #580b30 48%, #320419 100%);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.saree-book-silk-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(198, 160, 74, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.saree-book-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saree-book-perspective {
+  position: relative;
+  width: min(96%, 1850px);
+  height: calc(100svh - var(--navbar-height) - 42px);
+  max-height: 760px;
+  min-height: 390px;
+  margin-inline: auto;
+  perspective: 2400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.saree-book-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 10px;
+  box-shadow:
+    0 28px 60px -12px rgba(18, 2, 10, 0.7),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.saree-book-hardcover-back {
+  position: absolute;
+  inset: -7px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4B0929 0%, #64152F 50%, #3a061f 100%);
+  border: 2px solid rgba(198, 160, 74, 0.78);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+  z-index: 0;
+  transition: opacity 0.4s ease;
+}
+
+.is-cover-mode .saree-book-hardcover-back,
+.is-cover-mode .saree-book-spread {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-cover-mode .saree-book-shell {
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   STEP 1 & 2: FULL-WIDTH LANDSCAPE TEAL HARDCOVER & 3D OPENING ANIMATION
+   ========================================================================== */
+.book-cover-leaf {
+  position: absolute;
+  inset: -5px 0;
+  width: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 25;
+  cursor: pointer;
+  transform: rotateY(0deg);
+  opacity: 1;
+  transition: transform 0.95s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.35s ease 0.65s;
+}
+
+.book-cover-leaf.is-opening {
+  transform: rotateY(-180deg);
+  opacity: 0;
+}
+
+.book-cover-front,
+.book-cover-inside {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 8px 16px 16px 8px;
+}
+
+.book-cover-front {
+  background-color: #4B0929;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 50% 44%, rgba(99, 34, 67, 0.65) 0%, transparent 66%),
+    linear-gradient(145deg, #632243 0%, #4B0929 52%, #36051c 100%);
+  border: 2px solid #C6A04A;
+  box-shadow:
+    0 28px 65px rgba(10, 4, 8, 0.68),
+    inset 0 0 42px rgba(24, 2, 12, 0.48),
+    inset 0 1px 0 rgba(229, 199, 121, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 3rem 2.75rem;
+  text-align: center;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.book-cover-leather-grain {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(rgba(229, 199, 121, 0.05) 1px, transparent 1px),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  background-size: 14px 14px, 100% 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.book-cover-spine-cylinder {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  bottom: -2px;
+  width: 34px;
+  border-radius: 10px 0 0 10px;
+  background: linear-gradient(
+    90deg,
+    #3b0618 0%,
+    #64152F 38%,
+    #4B0929 72%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+  border-right: 1.5px solid #C6A04A;
+  box-shadow: inset -2px 0 8px rgba(0, 0, 0, 0.4), 2px 0 6px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.book-cover-gold-frame {
+  position: absolute;
+  inset: 16px 18px 34px 48px;
+  border: 1.5px solid rgba(198, 160, 74, 0.85);
+  box-shadow: inset 0 0 0 4px rgba(75, 9, 41, 0.45), inset 0 0 0 5px rgba(229, 199, 121, 0.35);
+  border-radius: 4px 10px 10px 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cover-corner-svg {
+  position: absolute;
+  width: clamp(104px, 11.2vw, 170px);
+  height: clamp(104px, 11.2vw, 170px);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.52));
+}
+
+.cover-corner-svg.tl { top: 2px; left: 2px; }
+.cover-corner-svg.tr { top: 2px; right: 2px; transform: scaleX(-1); }
+.cover-corner-svg.bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+.cover-corner-svg.br { bottom: 2px; right: 2px; transform: scale(-1, -1); }
+
+.book-cover-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 82%;
+}
+
+.book-cover-logo-crest {
+  width: clamp(68px, 7.5vw, 98px);
+  height: clamp(68px, 7.5vw, 98px);
+  border-radius: 50%;
+  background: var(--ivory-paper);
+  border: 2px solid var(--antique-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem;
+  margin-bottom: 0.9rem;
+  box-sizing: border-box;
+}
+
+.book-cover-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-cover-brand-label {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.62rem, 0.85vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #f0d78c;
+  margin-bottom: 0.35rem;
+}
+
+.book-cover-main-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.25rem, 2.15vw, 1.95rem);
+  font-weight: 700;
+  color: var(--ivory-paper);
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.book-cover-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 72%;
+  margin: 0.6rem auto;
+}
+
+.cover-div-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
+}
+
+.cover-div-gem {
+  color: #f0d78c;
+  font-size: 0.78rem;
+}
+
+.book-cover-tagline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.68rem, 0.95vw, 0.85rem);
+  line-height: 1.55;
+  color: rgba(255, 248, 233, 0.92);
+  margin: 0 0 1.1rem;
+}
+
+.book-cover-open-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #64152F 0%, #4B0929 100%);
+  color: #FFF8E9;
+  border: 1.5px solid #E5C779;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.66rem, 0.85vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.book-cover-leaf:hover .book-cover-open-cta {
+  background: #632243;
+  transform: translateY(-2px);
+}
+
+/* Bottom Layered Cream Paper Block + Burgundy Ribbon Bookmark */
+.book-cover-paper-thickness {
+  position: absolute;
+  left: 34px;
+  right: 8px;
+  bottom: 0;
+  height: 22px;
+  background: repeating-linear-gradient(
+    180deg,
+    #FFF8E9 0px,
+    #FFF8E9 2px,
+    #e2d2b2 2px,
+    #e2d2b2 3px
+  );
+  border-top: 2px solid #4B0929;
+  border-bottom: 3px solid #3a061f;
+  border-right: 3px solid #3a061f;
+  border-radius: 0 0 8px 0;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.book-cover-ribbon-bookmark {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 32px;
+  background: linear-gradient(180deg, #64152F 0%, #4B0929 100%);
+  border-left: 1.5px solid #E5C779;
+  border-right: 1.5px solid #E5C779;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.book-cover-inside {
+  background: var(--ivory-paper);
+  transform: rotateY(180deg);
+  border-radius: 14px 6px 6px 14px;
+  border: 1px solid rgba(198, 160, 74, 0.55);
+}
+
+.book-cover-inside-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(198, 160, 74, 0.4);
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   STEP 3: OPEN BOOK SPREAD, PAGES, SPINE & CONTROLS
+   ========================================================================== */
+/* Subtle Left & Right Carousel Arrows */
+.album-prev-edge-btn,
+.album-next-edge-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ivory-paper);
+  border: 1.5px solid var(--antique-gold);
+  color: var(--deep-burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.album-prev-edge-btn {
+  left: -18px;
+}
+
+.album-next-edge-btn {
+  right: -18px;
+}
+
+.album-prev-edge-btn:hover,
+.album-next-edge-btn:hover {
+  background: var(--antique-gold);
+  color: var(--ivory-paper);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.saree-book-spread {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  border-radius: 8px;
+  overflow: visible;
+  transform-style: preserve-3d;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+
+.album-page {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.album-page-left {
+  background-color: var(--ivory-paper);
+  border-radius: 8px 0 0 8px;
+  border-right: 1px solid rgba(198, 160, 74, 0.25);
+}
+
+.album-page-right {
+  background-color: var(--warm-cream);
+  border-radius: 0 8px 8px 0;
+  border-left: 1px solid rgba(198, 160, 74, 0.25);
+}
+
+.album-paper-grain {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(198, 160, 74, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 9, 41, 0.03) 0%, transparent 18%, transparent 82%, rgba(75, 9, 41, 0.03) 100%);
+  background-size: 16px 16px, 100% 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.album-center-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(75, 9, 41, 0.18) 0%,
+    rgba(198, 160, 74, 0.16) 46%,
+    rgba(75, 9, 41, 0.26) 50%,
+    rgba(75, 9, 41, 0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+.album-spine-shadow-left {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 30px;
+  background: linear-gradient(to left, rgba(75, 9, 41, 0.12), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.album-spine-shadow-right {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 30px;
+  background: linear-gradient(to right, rgba(75, 9, 41, 0.12), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.album-page-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 2.2vw, 2rem) clamp(1.1rem, 2.4vw, 2.2rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.album-gold-border {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(198, 160, 74, 0.5);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.album-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--antique-gold);
+  border-style: solid;
+}
+
+.album-corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.album-corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.album-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.album-corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* Left Page Body */
+.album-left-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.album-temple-arch {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 16px;
+  border-top: 1.5px solid rgba(198, 160, 74, 0.32);
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+}
+
+.album-left-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.album-chapter-tag {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.62rem, 0.9vw, 0.76rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--royal-maroon);
+}
+
+.album-badge-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.58rem, 0.78vw, 0.68rem);
+  font-weight: 700;
+  color: var(--deep-burgundy);
+  background: rgba(198, 160, 74, 0.22);
+  border: 1px solid rgba(198, 160, 74, 0.55);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.album-collection-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 2.9vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.14;
+  color: var(--deep-burgundy);
+  margin: 0 0 0.35rem;
+}
+
+.album-collection-subtitle {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.76rem, 1.15vw, 0.98rem);
+  font-weight: 600;
+  color: var(--royal-maroon);
+  margin: 0;
+}
+
+.album-ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0.7rem 0 0.85rem;
+}
+
+.album-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
+}
+
+.album-rule-motif {
+  color: var(--antique-gold);
+  font-size: 0.8rem;
+}
+
+.album-collection-desc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.76rem, 1.05vw, 0.94rem);
+  line-height: 1.65;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.album-highlights-wrap {
+  margin-top: auto;
+  margin-bottom: 0.85rem;
+}
+
+.album-highlights-label {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.58rem, 0.78vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--royal-maroon);
+  margin-bottom: 0.45rem;
+}
+
+.album-highlights-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.album-highlight-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 6px;
+  background: var(--warm-cream);
+  border: 1px solid rgba(198, 160, 74, 0.45);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.64rem, 0.85vw, 0.76rem);
+  font-weight: 600;
+  color: var(--deep-burgundy);
+}
+
+.album-highlight-dot {
+  color: var(--antique-gold);
+  font-size: 0.55rem;
+}
+
+.album-page-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(198, 160, 74, 0.28);
+}
+
+.album-footer-meta {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--royal-maroon);
+}
+
+.album-page-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--deep-burgundy);
+}
+
+/* Right Page Body: Large Photograph + Two Separate Action Buttons */
+.album-right-body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.album-photo-box {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2e0619;
+  box-shadow: 0 10px 24px rgba(75, 9, 41, 0.18);
+}
+
+.album-saree-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.album-photo-box:hover .album-saree-photo {
+  transform: scale(1.04);
+}
+
+.album-photo-frame-line {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(198, 160, 74, 0.65);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.album-photo-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.5rem 0.9rem 0.65rem;
+  background: linear-gradient(to top, rgba(43, 5, 24, 0.9) 0%, rgba(43, 5, 24, 0.5) 65%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.album-right-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.35rem);
+  font-weight: 700;
+  color: var(--ivory-paper);
+  margin: 0 0 0.12rem;
+}
+
+.album-right-tagline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.62rem, 0.88vw, 0.76rem);
+  color: rgba(255, 248, 233, 0.88);
+  margin: 0;
+}
+
+.album-page-num-light {
+  flex-shrink: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: #f0d78c;
+}
+
+/* Dual-Action Bar at Bottom of Right Page */
+.album-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(198, 160, 74, 0.28);
+}
+
+.album-explore-btn,
+.album-next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.64rem, 0.84vw, 0.74rem);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+.album-explore-btn {
+  background: var(--ivory-paper);
+  color: var(--deep-burgundy);
+  border: 1px solid var(--antique-gold);
+}
+
+.album-explore-btn:hover {
+  background: var(--antique-gold);
+  color: var(--ivory-paper);
+}
+
+.album-next-btn {
+  background: var(--deep-burgundy);
+  color: var(--ivory-paper);
+  border: 1px solid var(--antique-gold);
+  box-shadow: 0 4px 12px rgba(75, 9, 41, 0.22);
+}
+
+.album-next-btn:hover {
+  background: var(--royal-maroon);
+  transform: translateX(2px);
+}
+
+.album-next-arrow {
+  color: #f0d78c;
+  transition: transform 0.2s ease;
+}
+
+.album-next-btn:hover .album-next-arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   3D PAGE-TURNING LEAF ANIMATION
+   ========================================================================== */
+.album-turning-leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.album-turning-leaf.is-turning-next {
+  left: 50%;
+  transform-origin: left center;
+  animation: albumTurnNext 0.74s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.album-turning-leaf.is-turning-prev {
+  left: 0;
+  transform-origin: right center;
+  animation: albumTurnPrev 0.74s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.album-leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(34, 4, 18, 0.28);
+}
+
+.album-turning-leaf.is-turning-next .album-leaf-front {
+  background: var(--warm-cream);
+  border-radius: 0 8px 8px 0;
+}
+
+.album-turning-leaf.is-turning-next .album-leaf-back {
+  background: var(--ivory-paper);
+  border-radius: 8px 0 0 8px;
+  transform: rotateY(180deg);
+}
+
+.album-turning-leaf.is-turning-prev .album-leaf-front {
+  background: var(--ivory-paper);
+  border-radius: 8px 0 0 8px;
+}
+
+.album-turning-leaf.is-turning-prev .album-leaf-back {
+  background: var(--warm-cream);
+  border-radius: 0 8px 8px 0;
+  transform: rotateY(-180deg);
+}
+
+.album-leaf-fold-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(75, 9, 41, 0.14), transparent 36%, transparent 74%, rgba(0, 0, 0, 0.06));
+  pointer-events: none;
+  z-index: 6;
+}
+
+@keyframes albumTurnNext {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(-90deg) scaleX(0.98); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes albumTurnPrev {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(90deg) scaleX(0.98); }
+  100% { transform: rotateY(180deg); }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (1366x768, 1024x768, 768x1024, 390x844, 360x800)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .saree-book-stage {
+    padding: 0 1.25rem;
+  }
+
+  .saree-book-perspective {
+    width: 96%;
+  }
+
+  .album-prev-edge-btn {
+    left: -14px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .album-next-edge-btn {
+    right: -14px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --navbar-height: 106px;
+  }
+
+  .saree-book-hero {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+    padding: calc(var(--navbar-height) + 10px) 0 0.9rem;
+  }
+
+  .saree-book-stage {
+    padding: 0 1.45rem;
+  }
+
+  .saree-book-perspective {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  .saree-book-hardcover-back {
+    inset: -4px;
+    border-radius: 10px;
+  }
+
+  .book-cover-leaf {
+    inset: -3px 0;
+    width: 100%;
+  }
+
+  .book-cover-front {
+    padding: 0.55rem 0.9rem 1.4rem;
+  }
+
+  .book-cover-spine-cylinder {
+    width: 16px;
+  }
+
+  .book-cover-gold-frame {
+    inset: 8px 8px 18px 22px;
+  }
+
+  .book-cover-paper-thickness {
+    left: 16px;
+    height: 12px;
+  }
+
+  .cover-corner-svg {
+    width: clamp(48px, 12.5vw, 72px);
+    height: clamp(48px, 12.5vw, 72px);
+  }
+
+  .cover-corner-svg.tl { top: 2px; left: 2px; }
+  .cover-corner-svg.tr { top: 2px; right: 2px; }
+  .cover-corner-svg.bl { bottom: 2px; left: 2px; }
+  .cover-corner-svg.br { bottom: 2px; right: 2px; }
+
+  .book-cover-ribbon-bookmark {
+    width: 14px;
+    height: 20px;
+  }
+
+  .book-cover-logo-crest {
+    width: 48px;
+    height: 48px;
+    padding: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .book-cover-brand-label {
+    font-size: 0.46rem;
+    letter-spacing: 0.16em;
+  }
+
+  .book-cover-main-title {
+    font-size: 0.92rem;
+  }
+
+  .book-cover-divider {
+    margin: 0.28rem auto;
+  }
+
+  .book-cover-tagline {
+    font-size: 0.5rem;
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+  }
+
+  .book-cover-open-cta {
+    padding: 0.32rem 0.75rem;
+    font-size: 0.52rem;
+  }
+
+  .album-prev-edge-btn,
+  .album-next-edge-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .album-prev-edge-btn {
+    left: -18px;
+  }
+
+  .album-next-edge-btn {
+    right: -18px;
+  }
+
+  .album-prev-edge-btn svg,
+  .album-next-edge-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .album-page-inner {
+    padding: 0.52rem 0.52rem 0.45rem;
+  }
+
+  .album-gold-border {
+    inset: 5px;
+  }
+
+  .album-corner {
+    width: 7px;
+    height: 7px;
+  }
+
+  .album-temple-arch {
+    display: none;
+  }
+
+  .album-left-top {
+    margin-bottom: 0.18rem;
+  }
+
+  .album-chapter-tag {
+    font-size: 0.46rem;
+  }
+
+  .album-badge-pill {
+    display: none;
+  }
+
+  .album-collection-heading {
+    font-size: 0.88rem;
+    margin-bottom: 0.14rem;
+  }
+
+  .album-collection-subtitle {
+    font-size: 0.5rem;
+    line-height: 1.24;
+  }
+
+  .album-ornament-rule {
+    margin: 0.2rem 0 0.25rem;
+  }
+
+  .album-rule-motif {
+    font-size: 0.55rem;
+  }
+
+  .album-collection-desc {
+    font-size: 0.5rem;
+    line-height: 1.34;
+    margin-bottom: 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .album-highlights-wrap {
+    margin-bottom: 0.22rem;
+  }
+
+  .album-highlights-label {
+    font-size: 0.44rem;
+    margin-bottom: 0.16rem;
+  }
+
+  .album-highlights-grid {
+    gap: 0.18rem;
+  }
+
+  .album-highlight-item {
+    font-size: 0.44rem;
+    padding: 0.1rem 0.28rem;
+  }
+
+  .album-page-footer {
+    padding-top: 0.18rem;
+  }
+
+  .album-footer-meta,
+  .album-page-num {
+    font-size: 0.42rem;
+  }
+
+  .album-right-body {
+    gap: 0.32rem;
+  }
+
+  .album-photo-overlay {
+    padding: 0.7rem 0.42rem 0.32rem;
+  }
+
+  .album-right-title {
+    font-size: 0.66rem;
+  }
+
+  .album-right-tagline,
+  .album-page-num-light {
+    display: none;
+  }
+
+  .album-action-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.24rem;
+    padding-top: 0.22rem;
+  }
+
+  .album-explore-btn,
+  .album-next-btn {
+    width: 100%;
+    padding: 0.28rem 0.4rem;
+    font-size: 0.48rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-cover-leaf,
+  .album-turning-leaf,
+  .album-saree-photo {
+    animation: none !important;
+    transition: none !important;
+  }
+}

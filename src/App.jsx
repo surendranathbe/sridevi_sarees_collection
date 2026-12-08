@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
-import SareeHero from './components/SareeHero';
+import SareeBookHero from './components/SareeBookHero';
 import Footer from './components/Footer';
 import AboutPage from './components/AboutPage';
 import ContactUs from './components/ContactUs';
@@ -881,7 +881,7 @@ function App() {
         />
       ) : (
         <main id="main-content">
-          <SareeHero />
+          <SareeBookHero onNavigate={handleNavigate} />
 
         {/* =========================================================
             LUXURY SILK ZARI TRANSITION SEAM BETWEEN HERO & ABOUT
